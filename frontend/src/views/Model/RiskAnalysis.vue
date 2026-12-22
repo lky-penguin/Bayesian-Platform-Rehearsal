@@ -13,7 +13,9 @@ async function submit(){
  pending.value=true;
  try{
   const job=await trainModelAsync({dataset_id:ds.value,algorithm_id:id.value,training_parameters:JSON.parse(params.value)});
-  msg.value='任务 '+job.id;
+  store.track(job.id,'训练任务'); msg.value='任务 '+job.id;
  }catch(e){msg.value=String(e)}finally{pending.value=false}
 }
-</script><template><section><select v-model="ds"><option v-for="d in data" :key="d.id" :value="d.id">{{d.name}} v{{d.version}}</option></select><select v-model="id"><option v-for="a in alg" :key="a.id" :value="a.id">{{a.display_name}}</option></select><pre>{{alg.find(a=>a.id===id)?.param_schema}}</pre><textarea v-model="params" aria-label="训练参数 JSON"></textarea><button :disabled="pending || !ds || !id" @click="submit">训练</button><p>{{msg}}</p></section></template>
+import {useTrainingJobStore} from '@/stores/trainingJobStore';
+const store=useTrainingJobStore();
+</script><template><section><select v-model="ds"><option v-for="d in data" :key="d.id" :value="d.id">{{d.name}} v{{d.version}}</option></select><select v-model="id"><option v-for="a in alg" :key="a.id" :value="a.id">{{a.display_name}}</option></select><pre>{{alg.find(a=>a.id===id)?.param_schema}}</pre><textarea v-model="params" aria-label="训练参数 JSON"></textarea><p>{{store.activeJob?.status}}</p><button :disabled="pending || !ds || !id" @click="submit">训练</button><p>{{msg}}</p></section></template>
