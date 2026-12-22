@@ -19,3 +19,6 @@ def update_ai_setting(payload: AISettingUpdate, db: Session = Depends(get_db)):
     return unwrap(AISettingService(db).update(payload.model_dump()))
 
 
+@router.post("/test")
+def test_ai_setting(db: Session = Depends(get_db)):
+    return unwrap(AISettingService(db).test_connection())
