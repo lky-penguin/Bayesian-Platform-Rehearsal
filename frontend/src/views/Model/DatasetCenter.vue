@@ -277,7 +277,7 @@ const goDatasetDetail = (dataset: Dataset, tab: 'fields' | 'preview') => {
 
 onMounted(() => { void loadDatasets(); });
 onBeforeUnmount(() => {
-  datasetRequestId += 1; versionRequestId += 1; closeAiAnalysis();
+  datasetRequestId += 1; versionRequestId += 1; aiAbort?.abort();
 });
 </script>
 
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
             <div class="dataset-ops">
               <el-button size="small" plain @click="goDatasetDetail(row, 'fields')">字段预览</el-button>
               <el-button size="small" plain @click="goDatasetDetail(row, 'preview')">数据预览</el-button>
-              <el-button size="small" plain disabled @click="openAiAnalysis(row)">AI解析</el-button>
+              <el-button size="small" plain @click="openAiAnalysis(row)">AI解析</el-button>
               <el-button size="small" plain @click="openVersionDialog(row)">版本管理</el-button>
             </div>
           </template>
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
           <div class="ai-analysis__reasoning-label">模型推理中</div>
           <div ref="aiReasoningRef" class="ai-analysis__reasoning-text">{{ aiDialogReasoning }}</div>
         </div>
-        <div v-if="aiDialogHtml" class="ai-analysis__markdown" v-html="aiDialogHtml"></div>
+        <div v-if="aiDialogHtml && aiDialogMarkdown" class="ai-analysis__markdown" v-text="aiDialogMarkdown"></div>
         <div v-else-if="!aiDialogLoading && !aiDialogReasoning && !aiDialogStatus" class="ai-analysis__empty">
           暂无解析。点击「解析」调用 AI，判断该数据集适合使用的算法。
         </div>
