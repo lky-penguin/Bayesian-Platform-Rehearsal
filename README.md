@@ -1,24 +1,51 @@
 # Bayesian Platform
 
-基于贝叶斯网络的复杂系统态势感知软件。本仓库分阶段迁移已有 SC 项目，提交记录从迁移开始计算。原有 Java 算法由算法组提供，接入时保留来源说明。
+基于贝叶斯网络的复杂系统态势感知软件。
 
-## 本地启动
+## 技术栈
 
-当前版本只检查前端与后端的连接，不需要数据库和算法服务。使用 Python 3.12 和 Node.js 24，在仓库根目录分别打开两个终端。
+- 前端：Vue 3、TypeScript、Vite、Element Plus
+- 后端：FastAPI、SQLAlchemy、PostgreSQL
+- 算法服务：Java / Weka 朴素贝叶斯算法服务
 
-后端
+## 目录结构
 
-~~~powershell
+```text
+backend/        FastAPI 后端、JAR 依赖与运行配置
+frontend/       Vue 3 前端
+java/           Java 算法源码（仅用于编辑与重新构建 JAR）
+scripts/        Java 服务构建脚本
+start.ps1       Windows 本地启动脚本
+stop.ps1        Windows 本地停止脚本
+```
+
+## 本地运行
+
+前置依赖：Python 3.12、Node.js、Docker Desktop、JDK。
+
+```powershell
 python -m pip install -r backend/requirements.txt
-python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 18201
-~~~
+Push-Location frontend
+npm install
+Pop-Location
 
-前端
+Copy-Item .env.example backend/app/.env
+.\start.ps1
+```
 
-~~~powershell
-cd frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 18202
-~~~
+停止服务：
 
-访问 http://127.0.0.1:18202/ ，页面应显示“已连接”。关闭后端后点击“重新检测”，应提示连接失败。重新启动后端再试一次即可恢复。
+```powershell
+.\stop.ps1
+```
+
+## 说明
+
+- 数据集、运行日志、PID、上传数据、训练产物、模型文件、依赖目录以及部署配置和压缩包不会提交到 Git。
+- `backend/lib/*.jar` 按项目约定不纳入版本控制，后端运行时直接使用这些 JAR。首次运行前请按 `scripts/build_*.ps1` 与 `java/algorithm-src/README.md` 的说明准备或构建所需 JAR。`java/` 只保存算法源码，不参与后端运行。
+
+## 版本与来源
+
+v0.1.0 是既有 SC 工作区的迁移快照，包含迁移时本地尚未提交的修改。此仓库从迁移日开始记录协作，不代表软件首次开发日期。
+
+Java 算法由算法组提供，沿用原有署名和来源说明，见 java/algorithm-src/README.md。当前构建以 scripts/build_pmwnb_jar.ps1 为准，需另备 PMWNB 基础 JAR。仓库不分发运行时 JAR、数据集、模型或本地密钥。
