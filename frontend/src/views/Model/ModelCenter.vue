@@ -699,7 +699,7 @@ onMounted(async () => {
             class="tool-btn"
             type="button"
             :disabled="total === 0 || operationBusy"
-            @click="startBatchExport" v-show="false"
+            @click="startBatchExport"
           >
             多选
           </button>
