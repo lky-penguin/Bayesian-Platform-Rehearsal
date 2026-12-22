@@ -723,7 +723,7 @@ onMounted(async () => {
                 class="op-btn op-btn--quiet"
                 type="button"
                 :disabled="!evaluationMarkdown"
-                v-show="false" @click="exportModelEvaluation"
+                @click="exportModelEvaluation"
               >
                 导出
               </button>
