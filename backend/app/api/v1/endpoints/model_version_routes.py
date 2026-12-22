@@ -12,6 +12,7 @@ from app.api.utils import unwrap
 from app.db import get_db
 from app.schemas.common import ResponseModel
 from app.schemas.model_version import ModelVersionCreate, ModelVersionExportBatch
+from app.services.model_package_service import ModelPackageService
 from app.services.model_version_service import ModelVersionService
 
 router = APIRouter(prefix="/model-versions", tags=["模型训练"])
@@ -50,8 +51,21 @@ def get_model(model_id: int, db: Session = Depends(get_db)):
     return unwrap(ModelVersionService(db).get(model_id))
 
 
+@router.post("/{model_id}/package", response_model=ResponseModel)
+def export_model_package(model_id: int, db: Session = Depends(get_db)):
+    return unwrap(ModelPackageService(db).export(model_id))
 
 
+@router.get("/{model_id}/package")
+def download_model_package(model_id: int, db: Session = Depends(get_db)):
+    result = ModelPackageService(db).download(model_id)
+    if not isinstance(result, Path):
+        return unwrap(result)
+    return FileResponse(
+        path=str(result),
+        media_type="application/zip",
+        filename=result.name,
+    )
 
 
 @router.delete("/{model_id}", response_model=ResponseModel)
