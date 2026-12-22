@@ -38,3 +38,97 @@ def submit(model_id: int) -> bool:
             _pending_ids.add(model_id)
             _queue.put_nowait(model_id)
         return True
+def _execute(model_id: int) -> None:
+    with SessionLocal() as db:
+        model = db.get(ModelVersion, model_id)
+        if model is None:
+            logger.warning("训练任务#%s对应的模型版本不存在，跳过", model_id)
+            return
+        if model.status != MODEL_STATUS_TRAINING:
+            logger.warning("训练任务#%s状态为%s，跳过", model_id, model.status)
+            return
+        try:
+            ModelVersionService(db).run_training_job(model)
+        except Exception:
+            logger.exception("训练任务#%s执行异常", model_id)
+            db.rollback()
+            try:
+                model = db.get(ModelVersion, model_id)
+                if model is not None and model.status == MODEL_STATUS_TRAINING:
+                    ModelVersionService(db).apply_training_failure(model, FAILED_ERROR)
+            except Exception:
+                db.rollback()
+                logger.exception("训练任务#%s更新失败状态时出错", model_id)
+def _worker_count(override: int | None) -> int:
+    if override is None:
+        try:
+            override = int(os.getenv("TRAINING_RUNNER_WORKERS", DEFAULT_WORKERS))
+        except ValueError:
+            override = DEFAULT_WORKERS
+    return min(MAX_WORKERS, max(1, int(override)))
+def _worker(index: int) -> None:
+    if index == 0:
+        pass
+    last_reap = time.monotonic()
+    while not _stop.is_set():
+        try:
+            model_id = _queue.get(timeout=POLL_SECONDS)
+        except queue.Empty:
+            pass
+        else:
+            if _stop.is_set():
+                _queue.put_nowait(model_id)
+                _queue.task_done()
+                break
+            try:
+                _execute(model_id)
+            except Exception:
+                logger.exception("训练任务#%s未能正常执行", model_id)
+            finally:
+                with _lock:
+                    _pending_ids.discard(model_id)
+                _queue.task_done()
+        if index == 0 and time.monotonic() - last_reap >= REAP_INTERVAL_SECONDS:
+            last_reap = time.monotonic()
+            pass
+def start(workers: int | None = None) -> None:
+    global _started
+    if os.getenv("TRAINING_RUNNER_ENABLED", "1") != "1":
+        logger.info("训练执行器已按TRAINING_RUNNER_ENABLED=0关闭")
+        return
+    if running_under_test_runner():
+        return
+    with _lifecycle_lock:
+        with _lock:
+            if _started:
+                return
+            if any(thread.is_alive() for thread in _threads):
+                logger.warning("上一次训练执行器尚未退出，本次不重复启动")
+                return
+            count = _worker_count(workers)
+            _stop.clear()
+            _threads.clear()
+            for index in range(count):
+                thread = threading.Thread(
+                    target=_worker,
+                    args=(index,),
+                    name=f"training-runner-{index}",
+                    daemon=True,
+                )
+                thread.start()
+                _threads.append(thread)
+            _started = True
+    logger.info("训练执行器已启动，并发数%s", count)
+def stop() -> None:
+    global _started
+    with _lifecycle_lock:
+        with _lock:
+            _started = False
+            _stop.set()
+            threads = list(_threads)
+        deadline = time.monotonic() + STOP_WAIT_SECONDS
+        for thread in threads:
+            if thread is not threading.current_thread():
+                thread.join(timeout=max(0.0, deadline - time.monotonic()))
+        with _lock:
+            _threads[:] = [thread for thread in threads if thread.is_alive()]

@@ -14,7 +14,7 @@ from app.api.v1 import api_router
 from app.config import API_PORT, APP_NAME, APP_SLUG, APP_VERSION, FRONTEND_PORT
 from app.db import engine
 from app.paths import PROJECT_ROOT
-
+from app.services import training_runner
 from app.services.algorithm_config import NB_ALGORITHM_SERVICE_URL, PMWNB_SERVICE_URL
 logger = logging.getLogger(__name__)
 JAVA_SERVICES = {
@@ -34,8 +34,15 @@ class SPAStaticFiles(StaticFiles):
             if "." in path.rsplit("/", 1)[-1]:  # 资源缺失时保持404，防止坏资源变成页面
                 raise
             return await super().get_response("index.html", scope)
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    training_runner.start()  # 训练队列跟随Web进程
+    try:
+        yield
+    finally:
+        training_runner.stop()
 def create_app() -> FastAPI:
-    app = FastAPI(title=APP_NAME, version=APP_VERSION)
+    app = FastAPI(title=APP_NAME, version=APP_VERSION, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
