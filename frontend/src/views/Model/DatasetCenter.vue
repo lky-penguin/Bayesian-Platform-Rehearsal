@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
             <div class="dataset-ops">
               <el-button size="small" plain @click="goDatasetDetail(row, 'fields')">字段预览</el-button>
               <el-button size="small" plain @click="goDatasetDetail(row, 'preview')">数据预览</el-button>
-              <el-button size="small" plain disabled @click="openAiAnalysis(row)">AI解析</el-button>
+              <el-button size="small" plain @click="openAiAnalysis(row)">AI解析</el-button>
               <el-button size="small" plain @click="openVersionDialog(row)">版本管理</el-button>
             </div>
           </template>
