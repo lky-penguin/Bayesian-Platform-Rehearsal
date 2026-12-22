@@ -59,6 +59,44 @@ def _execute(model_id: int) -> None:
             except Exception:
                 db.rollback()
                 logger.exception("训练任务#%s更新失败状态时出错", model_id)
+def reap_stale(stale_minutes: int | None = None) -> int:
+    minutes = _stale_minutes(stale_minutes)
+    if minutes <= 0:
+        return 0
+    cutoff = datetime.now(timezone.utc) - timedelta(minutes=minutes)
+    reaped = 0
+    with _reap_lock:
+        with SessionLocal() as db:
+            stale_ids = db.scalars(
+                select(ModelVersion.id).where(
+                    ModelVersion.status == MODEL_STATUS_TRAINING,
+                    ModelVersion.trained_at < cutoff,
+                )
+            ).all()
+            service = ModelVersionService(db)
+            for model_id in stale_ids:
+                with _lock:   # 提交任务和标记超时互斥，防止刚入队就被清理
+                    if model_id in _pending_ids:
+                        continue
+                    try:
+                        model = db.get(ModelVersion, model_id)
+                        if model is None or model.status != MODEL_STATUS_TRAINING:
+                            continue
+                        service.apply_training_failure(model, INTERRUPTED_ERROR)
+                    except Exception:
+                        db.rollback()
+                        logger.exception("清理超时训练任务#%s失败", model_id)
+                        continue
+                reaped += 1
+                logger.warning("训练任务#%s超过%s分钟未完成，已标记为FAILED", model_id, minutes)
+    return reaped
+def _stale_minutes(override: int | None) -> int:
+    if override is not None:
+        return int(override)
+    try:
+        return int(os.getenv("TRAINING_STALE_MINUTES", DEFAULT_STALE_MINUTES))
+    except ValueError:
+        return DEFAULT_STALE_MINUTES
 def _worker_count(override: int | None) -> int:
     if override is None:
         try:
@@ -66,9 +104,14 @@ def _worker_count(override: int | None) -> int:
         except ValueError:
             override = DEFAULT_WORKERS
     return min(MAX_WORKERS, max(1, int(override)))
+def _reap_safely() -> None:
+    try:
+        reap_stale()
+    except Exception:
+        logger.exception("清理超时训练任务失败")
 def _worker(index: int) -> None:
     if index == 0:
-        pass
+        _reap_safely()
     last_reap = time.monotonic()
     while not _stop.is_set():
         try:
@@ -90,7 +133,7 @@ def _worker(index: int) -> None:
                 _queue.task_done()
         if index == 0 and time.monotonic() - last_reap >= REAP_INTERVAL_SECONDS:
             last_reap = time.monotonic()
-            pass
+            _reap_safely()
 def start(workers: int | None = None) -> None:
     global _started
     if os.getenv("TRAINING_RUNNER_ENABLED", "1") != "1":
