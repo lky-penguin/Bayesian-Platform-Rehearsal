@@ -12,6 +12,7 @@ from app.api.utils import unwrap
 from app.db import get_db
 from app.schemas.common import ResponseModel
 from app.schemas.model_version import ModelVersionCreate, ModelVersionExportBatch
+from app.services.model_package_service import ModelPackageService
 from app.services.model_version_service import ModelVersionService
 
 router = APIRouter(prefix="/model-versions", tags=["模型训练"])
@@ -43,6 +44,32 @@ def train_model_async(payload: ModelVersionCreate, db: Session = Depends(get_db)
     return unwrap(result)
 
 
+@router.post("/packages/export")
+def export_model_packages(payload: ModelVersionExportBatch, db: Session = Depends(get_db)):
+    service = ModelPackageService(db)
+    archive = BytesIO()
+    model_ids = dict.fromkeys(payload.model_ids)
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as archive_file:
+        for model_id in model_ids:
+            export_result = service.export(model_id)
+            if export_result.code != 0:
+                status = export_result.code if 400 <= export_result.code <= 599 else 400
+                return JSONResponse(status_code=status, content=export_result.model_dump())
+            package_path = service.download(model_id)
+            if not isinstance(package_path, Path):
+                status = package_path.code if 400 <= package_path.code <= 599 else 400
+                return JSONResponse(status_code=status, content=package_path.model_dump())
+            archive_file.write(package_path, arcname=package_path.name)
+    archive.seek(0)
+    filename = f"model_packages_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.zip"
+    return StreamingResponse(
+        archive,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Exported-Model-Count": str(len(model_ids)),
+        },
+    )
 
 
 @router.get("/{model_id}", response_model=ResponseModel)
@@ -50,8 +77,21 @@ def get_model(model_id: int, db: Session = Depends(get_db)):
     return unwrap(ModelVersionService(db).get(model_id))
 
 
+@router.post("/{model_id}/package", response_model=ResponseModel)
+def export_model_package(model_id: int, db: Session = Depends(get_db)):
+    return unwrap(ModelPackageService(db).export(model_id))
 
 
+@router.get("/{model_id}/package")
+def download_model_package(model_id: int, db: Session = Depends(get_db)):
+    result = ModelPackageService(db).download(model_id)
+    if not isinstance(result, Path):
+        return unwrap(result)
+    return FileResponse(
+        path=str(result),
+        media_type="application/zip",
+        filename=result.name,
+    )
 
 
 @router.delete("/{model_id}", response_model=ResponseModel)
