@@ -723,7 +723,7 @@ onMounted(async () => {
                 class="op-btn op-btn--quiet"
                 type="button"
                 :disabled="!evaluationMarkdown"
-                @click="exportModelEvaluation"
+                v-show="false" @click="exportModelEvaluation"
               >
                 导出
               </button>
@@ -910,7 +910,7 @@ onMounted(async () => {
             <button
               v-if="isReady(model)"
               class="card-chip-btn"
-              @click.stop="openModelEvaluation(model)" v-show="false"
+              @click.stop="openModelEvaluation(model)"
             >AI 评价</button>
             <button
               v-if="isReady(model)"
