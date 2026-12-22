@@ -73,6 +73,10 @@ def get_ai_analysis(dataset_id: int, db: Session = Depends(get_db)):
     return unwrap(DatasetAnalysisService(db).get_analysis(dataset_id))
 
 
+@router.post("/{dataset_id}/ai-analysis/stream")
+def stream_ai_analysis(dataset_id: int, payload: Optional[DatasetAnalysisRequest] = None, db: Session = Depends(get_db)):
+    regenerate = bool(payload.regenerate) if payload else False
+    return sse_response(DatasetAnalysisService(db).stream(dataset_id, regenerate))
 
 
 @router.delete("/{dataset_id}", response_model=ResponseModel)
