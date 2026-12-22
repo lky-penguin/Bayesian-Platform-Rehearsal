@@ -3,10 +3,12 @@ from typing import Optional  # 数据集上传，预览，迭代与算法适配
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from app.api.sse import sse_response
 from app.api.utils import unwrap
 from app.db import get_db
 from app.schemas.common import ResponseModel
 from app.schemas.dataset import DatasetAnalysisRequest
+from app.services.dataset_analysis_service import DatasetAnalysisService
 from app.services.dataset_service import DatasetService
 
 router = APIRouter(prefix="/datasets", tags=["数据集"])
@@ -66,8 +68,15 @@ def disable_dataset(dataset_id: int, db: Session = Depends(get_db)):
     return unwrap(DatasetService(db).disable(dataset_id))
 
 
+@router.get("/{dataset_id}/ai-analysis", response_model=ResponseModel)
+def get_ai_analysis(dataset_id: int, db: Session = Depends(get_db)):
+    return unwrap(DatasetAnalysisService(db).get_analysis(dataset_id))
 
 
+@router.post("/{dataset_id}/ai-analysis/stream")
+def stream_ai_analysis(dataset_id: int, payload: Optional[DatasetAnalysisRequest] = None, db: Session = Depends(get_db)):
+    regenerate = bool(payload.regenerate) if payload else False
+    return sse_response(DatasetAnalysisService(db).stream(dataset_id, regenerate))
 
 
 @router.delete("/{dataset_id}", response_model=ResponseModel)
