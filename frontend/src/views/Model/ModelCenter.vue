@@ -916,7 +916,7 @@ onMounted(async () => {
               v-if="isReady(model)"
               class="card-chip-btn card-chip-btn--export"
               :disabled="operationBusy"
-              @click.stop="handleExport(model)" v-show="false"
+              @click.stop="handleExport(model)"
             >{{ exportingId === model.id ? '导出中…' : '导出' }}</button>
             <button
               v-if="isReady(model) || model.status === 'FAILED'"
