@@ -44,6 +44,32 @@ def train_model_async(payload: ModelVersionCreate, db: Session = Depends(get_db)
     return unwrap(result)
 
 
+@router.post("/packages/export")
+def export_model_packages(payload: ModelVersionExportBatch, db: Session = Depends(get_db)):
+    service = ModelPackageService(db)
+    archive = BytesIO()
+    model_ids = dict.fromkeys(payload.model_ids)
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as archive_file:
+        for model_id in model_ids:
+            export_result = service.export(model_id)
+            if export_result.code != 0:
+                status = export_result.code if 400 <= export_result.code <= 599 else 400
+                return JSONResponse(status_code=status, content=export_result.model_dump())
+            package_path = service.download(model_id)
+            if not isinstance(package_path, Path):
+                status = package_path.code if 400 <= package_path.code <= 599 else 400
+                return JSONResponse(status_code=status, content=package_path.model_dump())
+            archive_file.write(package_path, arcname=package_path.name)
+    archive.seek(0)
+    filename = f"model_packages_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.zip"
+    return StreamingResponse(
+        archive,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Exported-Model-Count": str(len(model_ids)),
+        },
+    )
 
 
 @router.get("/{model_id}", response_model=ResponseModel)
