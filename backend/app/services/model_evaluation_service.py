@@ -7,7 +7,7 @@ from typing import Any, Iterable
 
 from app.models.model_version import ModelVersion
 from app.schemas.common import ok
-
+from app.services.ai_stream import AIStreamContract, stream_ai_result
 from app.services.base import ServiceBase, ServiceError, service_call
 from app.services.constants import dataset_display_name_of
 from app.utils.runtime import get_logger
@@ -15,6 +15,17 @@ from app.utils.runtime import get_logger
 logger = get_logger("model_evaluation")
 EVALUATION_VERSION = "1.0"
 ROLE = "current"
+STREAM_CONTRACT = AIStreamContract(
+    start_status="开始生成模型评价",
+    cached_done_status="已读取已保存评价",
+    not_configured_message="AI 服务未配置，已使用确定性规则评价（非大模型输出）",
+    not_configured_reason_code="not_configured",
+    not_configured_done_status="已使用规则模板完成评价",
+    success_done_status="模型评价完成",
+    failure_message_prefix="AI 评价失败，已回退确定性规则（非大模型输出）：",
+    failure_done_status="已使用规则模板完成评价",
+    log_message="AI model evaluation failed reason=%s",
+)
 _QUALITY_KEYS = (
     "accuracy", "precision", "recall", "specificity", "f1", "g_mean",
     "risk_recall", "risk_f1", "cv_mean", "cv_std", "quality_availability",
@@ -118,3 +129,63 @@ def evaluation_is_current(
     return bool(artifact.get("markdown")) and artifact.get("facts_snapshot") == _facts(attributes)
 
 
+class ModelEvaluationService(ServiceBase):
+    def _get(self, model_id: int) -> ModelVersion:
+        model = self.db.get(ModelVersion, model_id)
+        if model is None:
+            raise ServiceError(404, "模型版本不存在")
+        return model
+
+    def _evaluation_context(self, model_id: int):
+        model = self._get(model_id)
+        attributes = refresh_model_attributes(model)
+        self.commit()
+        artifact = ((model.ai_evaluation or {}).get(ROLE) or {})
+        return model, attributes, artifact, evaluation_is_current(artifact, attributes)
+
+    @service_call
+    def get_evaluation(self, model_id: int):
+        model, attributes, artifact, current = self._evaluation_context(model_id)
+        return ok(data={
+            "model_version_id": model.id,
+            "status": model.status,
+            "role": ROLE,
+            "model_attributes": attributes,
+            "evaluation": {
+                "available": current,
+                "source": artifact.get("source") if current else None,
+                "markdown": artifact.get("markdown") if current else None,
+                "generated_at": artifact.get("generated_at") if current else None,
+            },
+        })
+
+    def stream(self, model_id: int, regenerate: bool = False) -> Iterable[tuple[str, dict[str, Any]]]:
+        model, attributes, artifact, cache_current = self._evaluation_context(model_id)
+        cached_markdown = str(artifact["markdown"]) if cache_current else None
+        facts = _facts(attributes)
+        yield from stream_ai_result(
+            self.db,
+            cached_markdown=cached_markdown,
+            regenerate=regenerate,
+            facts=facts,
+            prompt=_prompt(facts),
+            fallback=fallback_evaluation,
+            save=lambda markdown, source, ai_model: self._save(
+                model, markdown, source, facts, ai_model
+            ),
+            contract=STREAM_CONTRACT,
+            logger=logger,
+        )
+
+    def _save(self, model: ModelVersion, markdown: str, source: str, facts: dict[str, Any], ai_model: str | None) -> None:
+        evaluations = dict(model.ai_evaluation or {})
+        evaluations[ROLE] = {
+            "markdown": markdown,
+            "source": source,
+            "facts_snapshot": facts,
+            "ai_model": ai_model,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "contract_version": EVALUATION_VERSION,
+        }
+        model.ai_evaluation = evaluations
+        self.commit()
