@@ -437,7 +437,7 @@ onBeforeUnmount(() => {
       @close="closeVersionDialog"
     >
       <div class="version-dialog-toolbar">
-        <el-button v-if="versionTarget" size="small" plain disabled @click="openAppendDialog(versionTarget)">追加数据</el-button>
+        <el-button v-if="versionTarget" size="small" plain @click="openAppendDialog(versionTarget)">追加数据</el-button>
       </div>
       <el-table
         :data="versionList"
