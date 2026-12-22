@@ -35,6 +35,12 @@ def train_model(payload: ModelVersionCreate, db: Session = Depends(get_db)):
     return unwrap(result)
 
 
+@router.post("/train-async", response_model=ResponseModel)
+def train_model_async(payload: ModelVersionCreate, db: Session = Depends(get_db)):
+    result = ModelVersionService(db).train_and_save_async(
+        payload.dataset_id, payload.algorithm_id, payload.training_parameters,
+    )
+    return unwrap(result)
 
 
 
