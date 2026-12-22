@@ -383,5 +383,3 @@ button { cursor: pointer; }
   transition: none !important;
   animation: none !important;
 }
-
-main > nav {padding: 16px; display:flex; gap: 12px;}
