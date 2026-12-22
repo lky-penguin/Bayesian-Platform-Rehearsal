@@ -277,7 +277,7 @@ const goDatasetDetail = (dataset: Dataset, tab: 'fields' | 'preview') => {
 
 onMounted(() => { void loadDatasets(); });
 onBeforeUnmount(() => {
-  datasetRequestId += 1; versionRequestId += 1; aiAbort?.abort();
+  datasetRequestId += 1; versionRequestId += 1; closeAiAnalysis();
 });
 </script>
 
