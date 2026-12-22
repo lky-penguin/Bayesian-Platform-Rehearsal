@@ -78,6 +78,13 @@ def create_app() -> FastAPI:
             "java_ready": all(java.values()),
             "port": API_PORT,
         }
+    web_root = PROJECT_ROOT / "frontend"
+    dist_root = web_root / "dist"
+    site_root = dist_root if (dist_root / "index.html").is_file() else web_root  # 先使用构建产物，未构建时回到源码目录
+    if (site_root / "index.html").is_file():
+        app.mount("/", SPAStaticFiles(directory=str(site_root), html=True), name="web")
     return app
-
 app = create_app()
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=API_PORT)
