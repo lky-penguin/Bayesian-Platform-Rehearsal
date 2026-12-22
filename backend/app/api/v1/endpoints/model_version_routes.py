@@ -27,6 +27,12 @@ def list_models(
     return unwrap(ModelVersionService(db).get_list(dataset_id=dataset_id, page=page, page_size=page_size))
 
 
+@router.post("/train", response_model=ResponseModel)
+def train_model(payload: ModelVersionCreate, db: Session = Depends(get_db)):
+    result = ModelVersionService(db).train_and_save(
+        payload.dataset_id, payload.algorithm_id, payload.training_parameters,
+    )
+    return unwrap(result)
 
 
 
