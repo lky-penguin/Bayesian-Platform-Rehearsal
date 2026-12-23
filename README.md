@@ -6,6 +6,10 @@
 
 第 1 天沿用 [初始提交 a1f6d64](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/a1f6d64053c0e175f395cb5d990a281a644d39ea)。合并到 P11 可检查数据版本，P16 可查看训练参数，P22 可查看导出，P28 可查看评价，P30 是目标快照。
 
+## 提交约定
+
+后续开发提交和合并提交仅写一行标题，正文留空。变更说明和验收项写在 PR 或本手册中。演练记录只用于规划与复核。
+
 ## 核对结果
 
 - 30 个分支各有对应的合并提交，81 次增量提交均有文件变化。最终 184 个文件与本地目标快照逐字节一致，软著清单 80 项哈希已核对。
@@ -18,313 +22,313 @@
 | 计划日期 | 天数 | 顺序 | 开发提交 |
 |---|---|---|---:|
 | 2026-12-22 | 1 | 初始版本 | 1 |
-| 2026-12-23 | 2 | [P01 local-db](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/4a3f0b719c51822be9ff786374f1c670921ddf39) → [P02 page-shell](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/711fbe853d8eef465cb39eb0a122020698507b0a) | 5 |
-| 2026-12-24 | 3 | [P03 db-tables](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f24052cf1ad8f7acf206eb6d868ba0d04588350e) → [P04 request](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/7ed4612e2deb66c8b1b2502fbf664cde25adf3a2) | 6 |
-| 2026-12-25 | 4 | [P05 read-data](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/a0351292556606401f69c0679ba9fb344c973bc4) → [P06 preview-table](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6e24fce367405cf1d21d978302aad2d84f852556) | 4 |
-| 2026-12-26 | 5 | [P07 data-upload](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/17554c9c33f4db62e698ea3cda60534311e49a4f) → [P08 data-list](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/689eca926f06649b5e14d2bb74ac88502837d757) | 6 |
-| 2026-12-27 | 6 | [P09 data-detail](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8665fea5bd09a4b7a4a23e5992131d6eab28ea70) | 3 |
-| 2026-12-28 | 7 | [P10 data-revision](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/bcf11dd4b3f16ba77c0062caf8bfe026aaae7998) → [P11 revision-view](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/9c6a6e9e2d85616cb5603d878ee9f5e1c6f44dbf) | 5 |
-| 2026-12-29 | 8 | [P12 nb-service](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/75d8205783edae3e4af8776dba046260b1de0267) → [P13 model-list](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/d85b23c0b03d081cf85f085c3a6451622224d1ee) | 5 |
-| 2026-12-30 | 9 | [P14 pmwnb](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8200d978a23da5f66bd04d3997bce67e18a6ad25) | 3 |
-| 2026-12-31 | 10 | [P15 algorithms](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5c306dccd6699b9bac249a42ceee327894890083) → [P16 train-form](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5d9a450bca920e8b08382e7ba91f1037a4ad02c4) | 5 |
-| 2027-01-01 | 11 | [P17 model-api](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/52a3f97d50e28029184d313397dc77e3a067e79d) | 3 |
-| 2027-01-02 | 12 | [P18 train-queue](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fd0b7959ca28b3d57c382847ec9947966f6be7a8) → [P19 job-status](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1fd4cf7c55adbe9bb2bb918ce873f7b1f0654e9e) | 7 |
-| 2027-01-03 | 13 | [P20 model-detail](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/db1185dc87167757919659a659ecfc37950a1d7f) | 3 |
-| 2027-01-04 | 14 | [P21 model-export](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/3fc4b0d8783a90107b6554a8bc0ba9eccbfba605) → [P22 download](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/534cf541ea0f198409d0bcce12f294de993fa204) | 5 |
-| 2027-01-05 | 15 | [P23 ai-settings](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6ebc0a2a63c7b637755375ea9212ca1ce69557c2) | 3 |
-| 2027-01-06 | 16 | [P24 settings](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1f54a18cf35821ea01efc061e35a0bb510af2533) → [P25 stream](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/aab9912e66194f28d5aaa7e0531e6822533876fb) | 5 |
-| 2027-01-07 | 17 | [P26 data-analysis](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/327652bb7864141ce6e70448693ee8cae9a78ec5) | 3 |
-| 2027-01-08 | 18 | [P27 evaluation](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/604e88ea00261b07d7b76d461d35832ec63f98b9) → [P28 risk-view](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/9d563073b67082121cc5ad958b74b162cc24911b) | 6 |
-| 2027-01-09 | 19 | [P29 ui-check](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/2d24648d7bd93a375600eb61ee00400cf279f3a2) | 1 |
-| 2027-01-10 | 20 | [P30 run-local](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/a8c2901529da8fe826f6a59bb87e50cae5e9be8f) | 3 |
+| 2026-12-23 | 2 | [P01 local-db](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/41bd7925c3cbc9ec1cd348d12c5257933cead2e9) → [P02 page-shell](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/0a3055e8cff8b66dd4f14bd14e9bfcce45ee68b1) | 5 |
+| 2026-12-24 | 3 | [P03 db-tables](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fd517f63999e80e87a616f54a2f0baf160c1fde7) → [P04 request](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/e1fb76f9a935b26d50654a6fa08731113aeaa867) | 6 |
+| 2026-12-25 | 4 | [P05 read-data](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/800b4343c1a8c0035855a41dbe15f9a2084c7536) → [P06 preview-table](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/15b8a16cb095b0c6a306eb6ef71d12d8e2c402e4) | 4 |
+| 2026-12-26 | 5 | [P07 data-upload](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f212198eac126ba28611301e9201b547d83efb80) → [P08 data-list](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/94e5303a23f1773b7e3c1beee01f08a111656705) | 6 |
+| 2026-12-27 | 6 | [P09 data-detail](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/0a5ed7b11a0712eb84927d51ae2ba40b441fe4c8) | 3 |
+| 2026-12-28 | 7 | [P10 data-revision](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/323ff33a0e4758cc43a41d7af8ba825a1011bdf6) → [P11 revision-view](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6904e0389e00faac778a7b704710e06aea64b6ac) | 5 |
+| 2026-12-29 | 8 | [P12 nb-service](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/57b8e393050f193eeab96bdc487fb23c9979fdfe) → [P13 model-list](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/bb9d3792e39b296c3e6a12939a7abd9a05a3f159) | 5 |
+| 2026-12-30 | 9 | [P14 pmwnb](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/13a5e37decefa992d273f7d8c0e28889bdfcdac0) | 3 |
+| 2026-12-31 | 10 | [P15 algorithms](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/344324695f73976a3cdb02e3c54f549d3630087b) → [P16 train-form](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/b17e4602ca400c0d63ff6be6807b158526a46c06) | 5 |
+| 2027-01-01 | 11 | [P17 model-api](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fbacaf7b5ede0848bbc840df43a43409137a3128) | 3 |
+| 2027-01-02 | 12 | [P18 train-queue](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/927fee0c3b54e79edfd45f3655cd7f1e989775fa) → [P19 job-status](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1b7351779448a61dd04b89197f9dc30134a8df03) | 7 |
+| 2027-01-03 | 13 | [P20 model-detail](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/de52a9a89a0b49efaee0dd989081df1265f1f6d4) | 3 |
+| 2027-01-04 | 14 | [P21 model-export](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/c5639eb8677940304b519a74c6ea4698370145d9) → [P22 download](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6963128185768cfd79b60e5821734fe16759a678) | 5 |
+| 2027-01-05 | 15 | [P23 ai-settings](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/b0f2f47093d07532b980ba31af51f43eeb701f28) | 3 |
+| 2027-01-06 | 16 | [P24 settings](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5c98735f5965ea76c15bb26fb0ee7c96e6c27654) → [P25 stream](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/11a43e4440aa734f7d065e0d4195794d1d76d168) | 5 |
+| 2027-01-07 | 17 | [P26 data-analysis](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f65ee985b7171098cc940cb01d6ab80528f79a03) | 3 |
+| 2027-01-08 | 18 | [P27 evaluation](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8c12a3735c4b055fa960aeaee18f4ae578633f7e) → [P28 risk-view](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/265eef1ac912a2b8c444a06f7d5d2463211e678c) | 6 |
+| 2027-01-09 | 19 | [P29 ui-check](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1716ab1fa71430a26a82d0f81e1f442bfebd4644) | 1 |
+| 2027-01-10 | 20 | [P30 run-local](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/3369d22854258f0b6edf127c05e7592ab4892652) | 3 |
 
 ## P01　本地配置与 PostgreSQL
 
-2026-12-23　你 · 后端　[`local-db`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/4a3f0b719c51822be9ff786374f1c670921ddf39) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/a1f6d64053c0e175f395cb5d990a281a644d39ea...4a3f0b719c51822be9ff786374f1c670921ddf39) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7ea47562513889fdb6687bae7af3dc1883eb7363)
+2026-12-23　你 · 后端　[`local-db`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/41bd7925c3cbc9ec1cd348d12c5257933cead2e9) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/a1f6d64053c0e175f395cb5d990a281a644d39ea...41bd7925c3cbc9ec1cd348d12c5257933cead2e9) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6731f2f00d2f6d2982da5ce5c4409d2fff143f2c)
 
-- [`de577a1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/de577a183580e3e977dcc1d915c90c45f34fe76f) 整理服务端口、存储路径及环境变量示例 · 5 个文件
-- [`5e7ad84`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5e7ad847abd9dd2720fc49020d7dd78ea864c2f8) 加入本地 PostgreSQL 容器配置 · 1 个文件
-- [`4a3f0b7`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/4a3f0b719c51822be9ff786374f1c670921ddf39) 提供 SQLAlchemy 会话和请求结束清理 · 3 个文件
+- [`8b4b1ef`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8b4b1ef5ace2744792dc37341ea5d56d084bc6fe) 整理服务端口、存储路径及环境变量示例 · 5 个文件
+- [`25be9f4`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/25be9f4a66bbf2bd4d1337fb37d0988d0c748e2c) 加入本地 PostgreSQL 容器配置 · 1 个文件
+- [`41bd792`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/41bd7925c3cbc9ec1cd348d12c5257933cead2e9) 提供 SQLAlchemy 会话和请求结束清理 · 3 个文件
 
 待验收　空库能连接，缺配置有提示，健康检查仍可用。
 
 ## P02　页面入口和路由
 
-2026-12-23　搭档 · 前端　[`page-shell`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/711fbe853d8eef465cb39eb0a122020698507b0a) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/7ea47562513889fdb6687bae7af3dc1883eb7363...711fbe853d8eef465cb39eb0a122020698507b0a) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/01c6727be375bd87519e25dec20876b33bdd2f36)
+2026-12-23　搭档 · 前端　[`page-shell`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/0a3055e8cff8b66dd4f14bd14e9bfcce45ee68b1) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/6731f2f00d2f6d2982da5ce5c4409d2fff143f2c...0a3055e8cff8b66dd4f14bd14e9bfcce45ee68b1) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9c1cc2466d3930f0ac771b2234234ceb39a27b4d)
 
-- [`a9b74a8`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/a9b74a87c3409a3581d7b00f072b5106bfc60791) 首页列出三个功能入口 · 2 个文件
-- [`711fbe8`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/711fbe853d8eef465cb39eb0a122020698507b0a) 启用路由与 Pinia，标出尚未接入的页面 · 3 个文件
+- [`36f1932`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/36f193215a95d449668f547d29bce5f73ae9d8f9) 首页列出三个功能入口 · 2 个文件
+- [`0a3055e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0a3055e8cff8b66dd4f14bd14e9bfcce45ee68b1) 启用路由与 Pinia，标出尚未接入的页面 · 3 个文件
 
 待验收　刷新三个路由不白屏，保留连接检测。
 
 ## P03　数据表和初始化
 
-2026-12-24　你 · 后端　[`db-tables`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f24052cf1ad8f7acf206eb6d868ba0d04588350e) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/01c6727be375bd87519e25dec20876b33bdd2f36...f24052cf1ad8f7acf206eb6d868ba0d04588350e) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ce9fbfcf3bb44bc337964c11b8df61b09eb8c419)
+2026-12-24　你 · 后端　[`db-tables`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fd517f63999e80e87a616f54a2f0baf160c1fde7) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/9c1cc2466d3930f0ac771b2234234ceb39a27b4d...fd517f63999e80e87a616f54a2f0baf160c1fde7) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ffddacfd2a7403e9669857ec879072b3fd8308d0)
 
-- [`aaff051`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/aaff051d977ebaf89242c4b60c4da719314eb364) 加入数据集及修订记录映射 · 2 个文件
-- [`ec7d718`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ec7d718db9715886834474bf71ce5101152f0fb9) 建立模型、算法、配置及闭环记录的关系 · 6 个文件
-- [`808ea22`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/808ea22a35f8722ac6b84621164f23d3e1f7fa45) 统一请求模型、序列化和服务错误处理 · 12 个文件
-- [`f24052c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f24052cf1ad8f7acf206eb6d868ba0d04588350e) 加入建表和算法种子数据入口 · 1 个文件
+- [`6b6f26b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6b6f26b0a76bcc9163cdf16465cac11f6ba6f73b) 加入数据集及修订记录映射 · 2 个文件
+- [`256678d`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/256678d833917701ff7411eeb980f6d5d0e7e179) 建立模型、算法、配置及闭环记录的关系 · 6 个文件
+- [`f52a244`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f52a244a1aa810f828e85ed88e49a48e0286de05) 统一请求模型、序列化和服务错误处理 · 12 个文件
+- [`fd517f6`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fd517f63999e80e87a616f54a2f0baf160c1fde7) 加入建表和算法种子数据入口 · 1 个文件
 
 待验收　空库初始化两次不报错，启动不依赖未迁移的路由。
 
 ## P04　接口请求和错误处理
 
-2026-12-24　搭档 · 前端　[`request`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/7ed4612e2deb66c8b1b2502fbf664cde25adf3a2) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/ce9fbfcf3bb44bc337964c11b8df61b09eb8c419...7ed4612e2deb66c8b1b2502fbf664cde25adf3a2) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b8dc649c66a857c14d9e5adbb32b95e5f4ae1a0e)
+2026-12-24　搭档 · 前端　[`request`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/e1fb76f9a935b26d50654a6fa08731113aeaa867) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/ffddacfd2a7403e9669857ec879072b3fd8308d0...e1fb76f9a935b26d50654a6fa08731113aeaa867) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/781bfdaee5890500b32f7069742ea14b30b9aac9)
 
-- [`47f7234`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/47f72343c768f9c3e1a9169959033c5322daf528) 建立请求实例和前端数据类型 · 2 个文件
-- [`7ed4612`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7ed4612e2deb66c8b1b2502fbf664cde25adf3a2) 拆解接口响应并统一错误和流式解析 · 1 个文件
+- [`7ebdeb4`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7ebdeb4d06a6a24e9c2138f2bdb9cb00ac62d4c2) 建立请求实例和前端数据类型 · 2 个文件
+- [`e1fb76f`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e1fb76f9a935b26d50654a6fa08731113aeaa867) 拆解接口响应并统一错误和流式解析 · 1 个文件
 
 待验收　断网、超时、非 JSON 响应不留加载动画。
 
 ## P05　CSV 与 ARFF 文件读写
 
-2026-12-25　你 · 后端　[`read-data`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/a0351292556606401f69c0679ba9fb344c973bc4) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/b8dc649c66a857c14d9e5adbb32b95e5f4ae1a0e...a0351292556606401f69c0679ba9fb344c973bc4) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c713a965ada14ba38d27aeb990e6900b99627a4f)
+2026-12-25　你 · 后端　[`read-data`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/800b4343c1a8c0035855a41dbe15f9a2084c7536) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/781bfdaee5890500b32f7069742ea14b30b9aac9...800b4343c1a8c0035855a41dbe15f9a2084c7536) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/dc36bb972f0490b0198d2f26aef468d970879671)
 
-- [`fddd440`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fddd4408b39e95bc90ffc14fb824358a8f48d9e7) 识别文件格式，读取 CSV 并统计行数 · 1 个文件
-- [`5093d13`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5093d13cade3b752826992c82fb14ff31792afbe) 解析 ARFF 属性、引号和空列 · 1 个文件
-- [`a035129`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/a0351292556606401f69c0679ba9fb344c973bc4) 统一文件读写与 ARFF 转义 · 2 个文件
+- [`085d445`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/085d4458fa3f29ce90ede022fc49f831e4fc44f0) 识别文件格式，读取 CSV 并统计行数 · 1 个文件
+- [`0964a23`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0964a23bb2a43cd690b0073895df6492eed86e31) 解析 ARFF 属性、引号和空列 · 1 个文件
+- [`800b434`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/800b4343c1a8c0035855a41dbe15f9a2084c7536) 统一文件读写与 ARFF 转义 · 2 个文件
 
 待验收　逗号、缺失值和中文列名读写正确。
 
 ## P06　分页预览组件
 
-2026-12-25　搭档 · 前端　[`preview-table`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6e24fce367405cf1d21d978302aad2d84f852556) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/c713a965ada14ba38d27aeb990e6900b99627a4f...6e24fce367405cf1d21d978302aad2d84f852556) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fde355d0579d69ee191bf821963f16afa4a0e798)
+2026-12-25　搭档 · 前端　[`preview-table`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/15b8a16cb095b0c6a306eb6ef71d12d8e2c402e4) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/dc36bb972f0490b0198d2f26aef468d970879671...15b8a16cb095b0c6a306eb6ef71d12d8e2c402e4) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/364963f8e68ac741dc401c738983e1bdea95974e)
 
-- [`6e24fce`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6e24fce367405cf1d21d978302aad2d84f852556) 加入预览表、字段映射及滚动辅助函数 · 6 个文件
+- [`15b8a16`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/15b8a16cb095b0c6a306eb6ef71d12d8e2c402e4) 加入预览表、字段映射及滚动辅助函数 · 6 个文件
 
 待验收　用本地样例验证空表、长列名和 0 值。
 
 ## P07　数据集上传与读取
 
-2026-12-26　你 · 后端　[`data-upload`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/17554c9c33f4db62e698ea3cda60534311e49a4f) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/fde355d0579d69ee191bf821963f16afa4a0e798...17554c9c33f4db62e698ea3cda60534311e49a4f) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fb1de59e35cf2847c31e2e28ff6102e72c062cfc)
+2026-12-26　你 · 后端　[`data-upload`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f212198eac126ba28611301e9201b547d83efb80) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/364963f8e68ac741dc401c738983e1bdea95974e...f212198eac126ba28611301e9201b547d83efb80) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3b0dfc6f2648673ee2ef6c286e9710d21ef64245)
 
-- [`494396c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/494396c5b7d2cf2f90888ed968dfe4a7050f576d) 限制上传路径并处理文件落盘 · 1 个文件
-- [`3c0eebf`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3c0eebf8f28e70bfcfa78060e06141984853f6bb) 建立版本展示规则和字段映射 · 2 个文件
-- [`c551ec5`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c551ec5b4c1ac2763809f72931d24ea0cae9761b) 接通数据集上传、列表和详情 · 5 个文件
-- [`17554c9`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/17554c9c33f4db62e698ea3cda60534311e49a4f) 开放字段和预览查询 · 1 个文件
+- [`2280286`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/22802868adc2c92c8ee762edd862b6fee8673e0e) 限制上传路径并处理文件落盘 · 1 个文件
+- [`585cd11`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/585cd11584c2d2f1381c37d95d042c92cfa6d0e3) 建立版本展示规则和字段映射 · 2 个文件
+- [`e3cb4b4`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e3cb4b48bdc7cf3bd5af68bfe022e37468acae4d) 接通数据集上传、列表和详情 · 5 个文件
+- [`f212198`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f212198eac126ba28611301e9201b547d83efb80) 开放字段和预览查询 · 1 个文件
 
 待验收　上传小样本后重启仍能查到，坏文件不留记录。
 
 ## P08　数据集列表及上传
 
-2026-12-26　搭档 · 前端　[`data-list`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/689eca926f06649b5e14d2bb74ac88502837d757) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/fb1de59e35cf2847c31e2e28ff6102e72c062cfc...689eca926f06649b5e14d2bb74ac88502837d757) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/4c24000afe2a891240e290364ea23fedeee19a86)
+2026-12-26　搭档 · 前端　[`data-list`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/94e5303a23f1773b7e3c1beee01f08a111656705) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/3b0dfc6f2648673ee2ef6c286e9710d21ef64245...94e5303a23f1773b7e3c1beee01f08a111656705) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5599f094c0727f0e2be517cf87ea9ab59a46aadd)
 
-- [`e06af20`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e06af20a86cd50437d324c39f33fe11fac35407b) 列表接入查询，处理空结果和请求失败 · 2 个文件
-- [`689eca9`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/689eca926f06649b5e14d2bb74ac88502837d757) 上传 CSV 或 ARFF 后刷新列表 · 1 个文件
+- [`7f958f5`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7f958f5d0b94d325c6fe2cb98a3233fdb557f391) 列表接入查询，处理空结果和请求失败 · 2 个文件
+- [`94e5303`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/94e5303a23f1773b7e3c1beee01f08a111656705) 上传 CSV 或 ARFF 后刷新列表 · 1 个文件
 
 待验收　真实上传后列表刷新，接口失败可重试。
 
 ## P09　数据集详情和预览
 
-2026-12-27　搭档 · 前端　[`data-detail`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8665fea5bd09a4b7a4a23e5992131d6eab28ea70) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/4c24000afe2a891240e290364ea23fedeee19a86...8665fea5bd09a4b7a4a23e5992131d6eab28ea70) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/4c70e936279f959683f71e6da6813f15f3ce6a4b)
+2026-12-27　搭档 · 前端　[`data-detail`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/0a5ed7b11a0712eb84927d51ae2ba40b441fe4c8) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/5599f094c0727f0e2be517cf87ea9ab59a46aadd...0a5ed7b11a0712eb84927d51ae2ba40b441fe4c8) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/d39ba9565d45021265f94364ec270081ce4112a1)
 
-- [`2fddd6b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/2fddd6b07cf388720125899158fb27553136dca4) 从列表进入字段详情 · 2 个文件
-- [`226d9f6`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/226d9f6df4bf31a2a58fbae210f4d87695480502) 接入分页预览和标签列展示 · 1 个文件
-- [`8665fea`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8665fea5bd09a4b7a4a23e5992131d6eab28ea70) 返回列表时恢复滚动位置 · 1 个文件
+- [`e5aef3c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e5aef3c1f0fc5ef0122d9e79d7e0dd0d65e741a8) 从列表进入字段详情 · 2 个文件
+- [`d6f9663`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/d6f9663659c7730bf25df968203499c4484f47d0) 接入分页预览和标签列展示 · 1 个文件
+- [`0a5ed7b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0a5ed7b11a0712eb84927d51ae2ba40b441fe4c8) 返回列表时恢复滚动位置 · 1 个文件
 
 待验收　从列表进入再返回，切换数据集不串行。
 
 ## P10　数据追加和版本保护
 
-2026-12-28　你 · 后端　[`data-revision`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/bcf11dd4b3f16ba77c0062caf8bfe026aaae7998) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/4c70e936279f959683f71e6da6813f15f3ce6a4b...bcf11dd4b3f16ba77c0062caf8bfe026aaae7998) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7f8c6d739aab03d6fb98051c5bc62f2696cd2912)
+2026-12-28　你 · 后端　[`data-revision`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/323ff33a0e4758cc43a41d7af8ba825a1011bdf6) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/d39ba9565d45021265f94364ec270081ce4112a1...323ff33a0e4758cc43a41d7af8ba825a1011bdf6) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/45ca21eb30ad2f624c3530fa5c1ecf329e9d4eb4)
 
-- [`f4100d0`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f4100d0e0bf3b3d8fcded727a119da7f1d19c731) 引入版本数据约束和字段转换 · 2 个文件
-- [`8d0a27e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8d0a27e5bb2ecbfa330156fd29fd288bb0632d17) 开放追加和历史修订查询 · 1 个文件
-- [`bcf11dd`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/bcf11dd4b3f16ba77c0062caf8bfe026aaae7998) 加入禁用与删除接口并检查引用 · 1 个文件
+- [`27c381b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/27c381b0d435306774c8465457279dd89642e3c7) 引入版本数据约束和字段转换 · 2 个文件
+- [`7665221`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/76652216fe2f4a1300642660ed96a4bbc24cec96) 开放追加和历史修订查询 · 1 个文件
+- [`323ff33`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/323ff33a0e4758cc43a41d7af8ba825a1011bdf6) 加入禁用与删除接口并检查引用 · 1 个文件
 
 待验收　列不匹配拒绝追加，旧版本仍可查。
 
 ## P11　版本管理界面
 
-2026-12-28　搭档 · 前端　[`revision-view`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/9c6a6e9e2d85616cb5603d878ee9f5e1c6f44dbf) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/7f8c6d739aab03d6fb98051c5bc62f2696cd2912...9c6a6e9e2d85616cb5603d878ee9f5e1c6f44dbf) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/85f1919b6602028e27ec8140f73eb8a87051578c)
+2026-12-28　搭档 · 前端　[`revision-view`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6904e0389e00faac778a7b704710e06aea64b6ac) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/45ca21eb30ad2f624c3530fa5c1ecf329e9d4eb4...6904e0389e00faac778a7b704710e06aea64b6ac) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/d15d5e49ca69d79f59448469be8cf6b7937e0eda)
 
-- [`08fc352`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/08fc3524b414b8d24c50efcf220a15d19dad97d6) 接通版本弹窗、禁用和删除入口 · 1 个文件
-- [`9c6a6e9`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9c6a6e9e2d85616cb5603d878ee9f5e1c6f44dbf) 允许追加数据并刷新版本 · 1 个文件
+- [`e52c7bc`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e52c7bc8bced8e95dbdaf0756a10a7317d505bbc) 接通版本弹窗、禁用和删除入口 · 1 个文件
+- [`6904e03`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6904e0389e00faac778a7b704710e06aea64b6ac) 允许追加数据并刷新版本 · 1 个文件
 
 待验收　追加失败保留原版本，禁用后列表同步。
 
 ## P12　接入算法组 NB 服务
 
-2026-12-29　你 · 后端　[`nb-service`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/75d8205783edae3e4af8776dba046260b1de0267) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/85f1919b6602028e27ec8140f73eb8a87051578c...75d8205783edae3e4af8776dba046260b1de0267) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/08cc9d3f13c1c6243f98bfee1570402f87028940)
+2026-12-29　你 · 后端　[`nb-service`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/57b8e393050f193eeab96bdc487fb23c9979fdfe) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/d15d5e49ca69d79f59448469be8cf6b7937e0eda...57b8e393050f193eeab96bdc487fb23c9979fdfe) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5d8599d2e7e6c0e2abf2799e021b0324c305ee9c)
 
-- [`f743d62`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f743d6278906f9ed644c64f34e0404a8781d74a4) 保留算法组来源及 NB 源码 · 50 个文件
-- [`827ab82`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/827ab825b0b3f294085b3fb02101cdd44b0f5a39) 引入兼容类和通用服务封装 · 12 个文件
-- [`75d8205`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/75d8205783edae3e4af8776dba046260b1de0267) 接入 NB 构建脚本和 Java 服务入口 · 2 个文件
+- [`bb85360`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/bb853600222355e57ad42b8f65cab7578e1199d3) 保留算法组来源及 NB 源码 · 50 个文件
+- [`1f05d64`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1f05d647a2a1bd752320b211e5138d89fc1d27c1) 引入兼容类和通用服务封装 · 12 个文件
+- [`57b8e39`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/57b8e393050f193eeab96bdc487fb23c9979fdfe) 接入 NB 构建脚本和 Java 服务入口 · 2 个文件
 
 待验收　备齐外部依赖后编译并访问 NB 健康接口。
 
 ## P13　模型列表和状态筛选
 
-2026-12-29　搭档 · 前端　[`model-list`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/d85b23c0b03d081cf85f085c3a6451622224d1ee) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/08cc9d3f13c1c6243f98bfee1570402f87028940...d85b23c0b03d081cf85f085c3a6451622224d1ee) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/55352f717e60089c408447c7d2c6c5078c3e641f)
+2026-12-29　搭档 · 前端　[`model-list`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/bb9d3792e39b296c3e6a12939a7abd9a05a3f159) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/5d8599d2e7e6c0e2abf2799e021b0324c305ee9c...bb9d3792e39b296c3e6a12939a7abd9a05a3f159) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/da389fa80832d04dc62984a4e7566be1234b7a53)
 
-- [`1f696ae`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1f696ae67a675bd4136f2827d4c016b757cb6a34) 使用明确标注的样例预览模型状态 · 3 个文件
-- [`d85b23c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/d85b23c0b03d081cf85f085c3a6451622224d1ee) 按状态过滤模型 · 1 个文件
+- [`a1c401b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/a1c401b8e1f8ef8f3bd2fd016dc9d224fbb1b23d) 使用明确标注的样例预览模型状态 · 3 个文件
+- [`bb9d379`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/bb9d3792e39b296c3e6a12939a7abd9a05a3f159) 按状态过滤模型 · 1 个文件
 
 待验收　空列表、训练中、失败三种状态可区分。
 
 ## P14　PMWNB 与联合构建
 
-2026-12-30　你 · 后端　[`pmwnb`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8200d978a23da5f66bd04d3997bce67e18a6ad25) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/55352f717e60089c408447c7d2c6c5078c3e641f...8200d978a23da5f66bd04d3997bce67e18a6ad25) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7345f164439b6d8009b19c2ad02c6772b4dabbb7)
+2026-12-30　你 · 后端　[`pmwnb`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/13a5e37decefa992d273f7d8c0e28889bdfcdac0) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/da389fa80832d04dc62984a4e7566be1234b7a53...13a5e37decefa992d273f7d8c0e28889bdfcdac0) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/82881eacf09e06290203b00537d717924db9aea9)
 
-- [`b937fd1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b937fd136febbb13de5f2b75718d3eb657fec64d) 同步算法组提供的 PMWNB 源码 · 21 个文件
-- [`fc74595`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fc74595576d10c453c40b03af95613ff91bc9530) 编译服务封装并校验基础 JAR · 2 个文件
-- [`8200d97`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8200d978a23da5f66bd04d3997bce67e18a6ad25) 统一两套算法的构建入口 · 1 个文件
+- [`8d2bcc0`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8d2bcc0fcff7b01b0b4ab558ef9dc166e1a9798a) 同步算法组提供的 PMWNB 源码 · 21 个文件
+- [`28f2972`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/28f2972f2ea9362dc3b0df3e53fae33ef220591b) 编译服务封装并校验基础 JAR · 2 个文件
+- [`13a5e37`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/13a5e37decefa992d273f7d8c0e28889bdfcdac0) 统一两套算法的构建入口 · 1 个文件
 
 待验收　核实基础 JAR 和外部库，两个服务均可访问，缺包时明确报错。
 
 ## P15　算法目录和健康检测
 
-2026-12-31　你 · 后端　[`algorithms`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5c306dccd6699b9bac249a42ceee327894890083) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/7345f164439b6d8009b19c2ad02c6772b4dabbb7...5c306dccd6699b9bac249a42ceee327894890083) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fa1b83affc7f8368a6ce1cf69a23e979bb407939)
+2026-12-31　你 · 后端　[`algorithms`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/344324695f73976a3cdb02e3c54f549d3630087b) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/82881eacf09e06290203b00537d717924db9aea9...344324695f73976a3cdb02e3c54f549d3630087b) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c7ad4c9caaa6662c26bff0f7e5efc6f506b7b28c)
 
-- [`0b8d7e9`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0b8d7e9580c52989dca00e4b880d3b64b05ab858) 根据算法编码解析服务地址 · 1 个文件
-- [`012f5d7`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/012f5d74a47901308c5c2b7c5a1f75ddff1ea980) 接入算法列表和状态过滤 · 3 个文件
-- [`5c306dc`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5c306dccd6699b9bac249a42ceee327894890083) 报告数据库和 Java 服务状态 · 1 个文件
+- [`2a98b06`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/2a98b062ce853c82b591cce56f95e30c351343e3) 根据算法编码解析服务地址 · 1 个文件
+- [`8d8427b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8d8427b7f2643784719316dab1dcf5371a09fc08) 接入算法列表和状态过滤 · 3 个文件
+- [`3443246`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/344324695f73976a3cdb02e3c54f549d3630087b) 报告数据库和 Java 服务状态 · 1 个文件
 
 待验收　服务离线可辨识，列表不返回重复编码。
 
 ## P16　训练参数选择
 
-2026-12-31　搭档 · 前端　[`train-form`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5d9a450bca920e8b08382e7ba91f1037a4ad02c4) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/fa1b83affc7f8368a6ce1cf69a23e979bb407939...5d9a450bca920e8b08382e7ba91f1037a4ad02c4) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3dcba6f75de891f870031859b83bb1481f25feab)
+2026-12-31　搭档 · 前端　[`train-form`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/b17e4602ca400c0d63ff6be6807b158526a46c06) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/c7ad4c9caaa6662c26bff0f7e5efc6f506b7b28c...b17e4602ca400c0d63ff6be6807b158526a46c06) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/556903477979185613242d2267ce4820682b96c0)
 
-- [`5af9c3b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5af9c3b8d18961d29bbfcf5a1aca8d105bdcc39b) 在训练页选择数据版本和算法 · 3 个文件
-- [`5d9a450`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5d9a450bca920e8b08382e7ba91f1037a4ad02c4) 根据算法显示参数结构并在切换时重置输入 · 1 个文件
+- [`98454f1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/98454f1ac3693b222e9347e15f84690c6fb685e7) 在训练页选择数据版本和算法 · 3 个文件
+- [`b17e460`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b17e4602ca400c0d63ff6be6807b158526a46c06) 根据算法显示参数结构并在切换时重置输入 · 1 个文件
 
 待验收　切换算法后清除不适用参数，未接通前不允许提交。
 
 ## P17　模型查询和同步训练
 
-2027-01-01　你 · 后端　[`model-api`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/52a3f97d50e28029184d313397dc77e3a067e79d) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/3dcba6f75de891f870031859b83bb1481f25feab...52a3f97d50e28029184d313397dc77e3a067e79d) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/adb83e6c094539cd2ae4d3462305fae98e607a35)
+2027-01-01　你 · 后端　[`model-api`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fbacaf7b5ede0848bbc840df43a43409137a3128) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/556903477979185613242d2267ce4820682b96c0...fbacaf7b5ede0848bbc840df43a43409137a3128) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0f5c69db3e9ddc4f95ecf69f55c5cce4f5258271)
 
-- [`be768d8`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/be768d892dbd571aa1c0bb457e91468eb930457f) 返回模型列表、版本详情和评价属性 · 5 个文件
-- [`a65b702`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/a65b7028083b1e150024cc62731d63e2fdf37d54) 封装算法训练调用和模型路径 · 1 个文件
-- [`52a3f97`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/52a3f97d50e28029184d313397dc77e3a067e79d) 开放同步训练并保存执行结果 · 1 个文件
+- [`1f130f9`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1f130f993c80c2552417bb03e68ebff9b509a6df) 返回模型列表、版本详情和评价属性 · 5 个文件
+- [`52f245d`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/52f245d957ebdf8f29e8f7faa143ceaae8e236ca) 封装算法训练调用和模型路径 · 1 个文件
+- [`fbacaf7`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fbacaf7b5ede0848bbc840df43a43409137a3128) 开放同步训练并保存执行结果 · 1 个文件
 
 待验收　小样本训练完成后能从详情读到版本和指标。
 
 ## P18　异步任务队列
 
-2027-01-02　你 · 后端　[`train-queue`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/fd0b7959ca28b3d57c382847ec9947966f6be7a8) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/adb83e6c094539cd2ae4d3462305fae98e607a35...fd0b7959ca28b3d57c382847ec9947966f6be7a8) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/2020fcd5c54c4e75a8ea353302aed1659d6beb5a)
+2027-01-02　你 · 后端　[`train-queue`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/927fee0c3b54e79edfd45f3655cd7f1e989775fa) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/0f5c69db3e9ddc4f95ecf69f55c5cce4f5258271...927fee0c3b54e79edfd45f3655cd7f1e989775fa) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/41d903bef7205b217be847d22fd2092145ac0c73)
 
-- [`0229b2e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0229b2e0a97f3024fbc01b2498d19f715e4d4cca) 建立任务队列和待执行编号集合 · 1 个文件
-- [`8280236`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/828023624db46fdb60f7fb05fc465139f5e072aa) 随服务启停后台工作线程 · 2 个文件
-- [`f307e05`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f307e05ecc0caa54d8727711d3889b983cce9979) 定期回收中断和过期任务 · 1 个文件
-- [`fd0b795`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fd0b7959ca28b3d57c382847ec9947966f6be7a8) 开放异步训练入口并使用队列去重 · 1 个文件
+- [`fd29a55`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fd29a5548fdb3012583ab1d40ede958bfc16e5ff) 建立任务队列和待执行编号集合 · 1 个文件
+- [`bc955ff`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/bc955ff4dc0d4bb9085e136615d76ae533ec41d3) 随服务启停后台工作线程 · 2 个文件
+- [`ed1951c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ed1951c0e47f63df022abee8797c038abe2b1aeb) 定期回收中断和过期任务 · 1 个文件
+- [`927fee0`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/927fee0c3b54e79edfd45f3655cd7f1e989775fa) 开放异步训练入口并使用队列去重 · 1 个文件
 
 待验收　任务有明确终态，重复入队和服务重启可验证。
 
 ## P19　训练提交和状态跟踪
 
-2027-01-02　搭档 · 前端　[`job-status`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1fd4cf7c55adbe9bb2bb918ce873f7b1f0654e9e) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/2020fcd5c54c4e75a8ea353302aed1659d6beb5a...1fd4cf7c55adbe9bb2bb918ce873f7b1f0654e9e) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/03a9eebff42aa51d5252736bd3a83ef5df1cf04e)
+2027-01-02　搭档 · 前端　[`job-status`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1b7351779448a61dd04b89197f9dc30134a8df03) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/41d903bef7205b217be847d22fd2092145ac0c73...1b7351779448a61dd04b89197f9dc30134a8df03) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b47b42c8336ee3733be5c6889b6e006736cc17ff)
 
-- [`b0ce23d`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b0ce23db7adc54101c8ba5492a8a17460e5a75e3) 提交训练任务并显示返回编号 · 1 个文件
-- [`027acfd`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/027acfd097c3ac38713389041a97d7f6b77fa41b) 让 Pinia 管理后台任务与轮询 · 4 个文件
-- [`1fd4cf7`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1fd4cf7c55adbe9bb2bb918ce873f7b1f0654e9e) 切换为带参数校验和任务跟踪的训练页面 · 1 个文件
+- [`fedc7e2`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/fedc7e24bd2e9a570218c99f724d06d593cb3276) 提交训练任务并显示返回编号 · 1 个文件
+- [`f643241`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f6432410d48d782de47c1ed6664f4eedd67a6467) 让 Pinia 管理后台任务与轮询 · 4 个文件
+- [`1b73517`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1b7351779448a61dd04b89197f9dc30134a8df03) 切换为带参数校验和任务跟踪的训练页面 · 1 个文件
 
 待验收　提交一次只产生一个任务，切页停止旧轮询。
 
 ## P20　模型详情与删除
 
-2027-01-03　搭档 · 前端　[`model-detail`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/db1185dc87167757919659a659ecfc37950a1d7f) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/03a9eebff42aa51d5252736bd3a83ef5df1cf04e...db1185dc87167757919659a659ecfc37950a1d7f) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/62b67c8db901b87ed1a6f307e49bc46d08df06fc)
+2027-01-03　搭档 · 前端　[`model-detail`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/de52a9a89a0b49efaee0dd989081df1265f1f6d4) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/b47b42c8336ee3733be5c6889b6e006736cc17ff...de52a9a89a0b49efaee0dd989081df1265f1f6d4) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/035054f7957dfa42adc1c7c9a51e0c8628997e79)
 
-- [`71f5dce`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/71f5dce627233f01755fded4c941dd486a1fe733) 替换列表样例，显示真实模型及其指标 · 1 个文件
-- [`7940531`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7940531a51e8917fc72e35901d60d394bf3d0f72) 删除前确认，失败保留原列表 · 1 个文件
-- [`db1185d`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/db1185dc87167757919659a659ecfc37950a1d7f) 接入模型卡片、分页和比较，暂时关闭导出与评价入口 · 2 个文件
+- [`e0bfe8c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e0bfe8ce2b32da6aee9b88937f80b48479f38ea2) 替换列表样例，显示真实模型及其指标 · 1 个文件
+- [`44a8be1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/44a8be1f5b3da6edef020f40dc34119f6ceb12ec) 删除前确认，失败保留原列表 · 1 个文件
+- [`de52a9a`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/de52a9a89a0b49efaee0dd989081df1265f1f6d4) 接入模型卡片、分页和比较，暂时关闭导出与评价入口 · 2 个文件
 
 待验收　刷新后列表与数据库一致，删除失败还原界面。
 
 ## P21　模型包导出
 
-2027-01-04　你 · 后端　[`model-export`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/3fc4b0d8783a90107b6554a8bc0ba9eccbfba605) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/62b67c8db901b87ed1a6f307e49bc46d08df06fc...3fc4b0d8783a90107b6554a8bc0ba9eccbfba605) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1751d48004b3137f6f31eaf3ebe722b4351dfca5)
+2027-01-04　你 · 后端　[`model-export`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/c5639eb8677940304b519a74c6ea4698370145d9) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/035054f7957dfa42adc1c7c9a51e0c8628997e79...c5639eb8677940304b519a74c6ea4698370145d9) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ba3c622a7b32e2abd3578f6ab527d38a11114800)
 
-- [`1044b70`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1044b7026289661855e32e3956b54019902b2246) 按模型和数据版本构造导出包 · 1 个文件
-- [`cadc829`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/cadc829df04446cda8eecd7e303f8d30810a44d3) 开放单个模型包生成和下载 · 1 个文件
-- [`3fc4b0d`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3fc4b0d8783a90107b6554a8bc0ba9eccbfba605) 接入多模型归档与错误响应 · 1 个文件
+- [`00cc4e3`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/00cc4e371f07b96f3fdaf5bd0012c531d27c1823) 按模型和数据版本构造导出包 · 1 个文件
+- [`ec2cd96`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ec2cd961dabbba491804d87cac9e13e77660439f) 开放单个模型包生成和下载 · 1 个文件
+- [`c5639eb`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c5639eb8677940304b519a74c6ea4698370145d9) 接入多模型归档与错误响应 · 1 个文件
 
 待验收　校验包内容，缺失模型返回明确错误。
 
 ## P22　前端下载
 
-2027-01-04　搭档 · 前端　[`download`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/534cf541ea0f198409d0bcce12f294de993fa204) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/1751d48004b3137f6f31eaf3ebe722b4351dfca5...534cf541ea0f198409d0bcce12f294de993fa204) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ac11bac26de4fbfe0f216bc8d43abef81f451412)
+2027-01-04　搭档 · 前端　[`download`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6963128185768cfd79b60e5821734fe16759a678) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/ba3c622a7b32e2abd3578f6ab527d38a11114800...6963128185768cfd79b60e5821734fe16759a678) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5ab7cbe1a5bd28f77cbb42262aa5205b6cc37a10)
 
-- [`c31c467`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c31c4671ec571790a9060dbca185a01850f93bc9) 启用单模型导出按钮 · 1 个文件
-- [`534cf54`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/534cf541ea0f198409d0bcce12f294de993fa204) 启用多选和批量打包下载 · 1 个文件
+- [`cc40007`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/cc4000762bd1baff4af4b7742e61b5955380004b) 启用单模型导出按钮 · 1 个文件
+- [`6963128`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6963128185768cfd79b60e5821734fe16759a678) 启用多选和批量打包下载 · 1 个文件
 
 待验收　文件可打开，错误响应不会被保存成压缩包。
 
 ## P23　AI 配置和连通测试
 
-2027-01-05　你 · 后端　[`ai-settings`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/6ebc0a2a63c7b637755375ea9212ca1ce69557c2) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/ac11bac26de4fbfe0f216bc8d43abef81f451412...6ebc0a2a63c7b637755375ea9212ca1ce69557c2) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/dde3ba92df145f9ba13131334a9ed70877e73ba0)
+2027-01-05　你 · 后端　[`ai-settings`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/b0f2f47093d07532b980ba31af51f43eeb701f28) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/5ab7cbe1a5bd28f77cbb42262aa5205b6cc37a10...b0f2f47093d07532b980ba31af51f43eeb701f28) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/345811967ace25489b94992495f630fa9ce93d64)
 
-- [`e166163`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/e1661631e1031c31dfd011cdde52ef37a498b06a) 引入配置服务与密钥读写逻辑 · 1 个文件
-- [`130ad94`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/130ad9418406c11ddca333a84d8604500ee1d5e1) 开放读取和保存接口，仅返回脱敏密钥 · 2 个文件
-- [`6ebc0a2`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6ebc0a2a63c7b637755375ea9212ca1ce69557c2) 接入上游连接测试 · 1 个文件
+- [`583c3fa`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/583c3fa593c2efaab1936fa904401d3b95170de5) 引入配置服务与密钥读写逻辑 · 1 个文件
+- [`afb354e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/afb354e67592cb8b4b14b1224282c23be845724b) 开放读取和保存接口，仅返回脱敏密钥 · 2 个文件
+- [`b0f2f47`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b0f2f47093d07532b980ba31af51f43eeb701f28) 接入上游连接测试 · 1 个文件
 
 待验收　使用测试密钥，日志和响应不出现明文。
 
 ## P24　设置弹窗
 
-2027-01-06　搭档 · 前端　[`settings`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1f54a18cf35821ea01efc061e35a0bb510af2533) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/dde3ba92df145f9ba13131334a9ed70877e73ba0...1f54a18cf35821ea01efc061e35a0bb510af2533) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/36f76429ac6e7375f7d7802598e9a8bdad24849f)
+2027-01-06　搭档 · 前端　[`settings`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/5c98735f5965ea76c15bb26fb0ee7c96e6c27654) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/345811967ace25489b94992495f630fa9ce93d64...5c98735f5965ea76c15bb26fb0ee7c96e6c27654) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/cc275f0176127e601f23668b91020e875b8e4a53)
 
-- [`868bdda`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/868bdda99457f361759a672185f522a005a814c1) 提供设置查询、更新与测试请求 · 1 个文件
-- [`1f54a18`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1f54a18cf35821ea01efc061e35a0bb510af2533) 从顶部导航打开配置对话框 · 2 个文件
+- [`01fc74c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/01fc74c9b2ff8b4e7c0ce91a361e9d1515b98506) 提供设置查询、更新与测试请求 · 1 个文件
+- [`5c98735`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5c98735f5965ea76c15bb26fb0ee7c96e6c27654) 从顶部导航打开配置对话框 · 2 个文件
 
 待验收　关闭重开不会回显完整密钥，失败可重试。
 
 ## P25　数据集分析接口
 
-2027-01-06　你 · 后端　[`stream`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/aab9912e66194f28d5aaa7e0531e6822533876fb) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/36f76429ac6e7375f7d7802598e9a8bdad24849f...aab9912e66194f28d5aaa7e0531e6822533876fb) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/86b6e525d6aa8ac30833f9e4a16f6e178a8fe348)
+2027-01-06　你 · 后端　[`stream`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/11a43e4440aa734f7d065e0d4195794d1d76d168) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/cc275f0176127e601f23668b91020e875b8e4a53...11a43e4440aa734f7d065e0d4195794d1d76d168) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/646554cd75996c87c73a4a92bb4b2d5e64412231)
 
-- [`5c75acd`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5c75acd71462a8ea0f6ca125f63eacde0c789851) 统一 SSE 事件和流响应格式 · 1 个文件
-- [`f462481`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f462481eaed262e5119d8b86063cf2118791fe0e) 接入分析缓存和不可用时的回退结果 · 3 个文件
-- [`aab9912`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/aab9912e66194f28d5aaa7e0531e6822533876fb) 开放分析事件流 · 1 个文件
+- [`5e11e09`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/5e11e098dcad69ceef0824ed3bb321246c2f9153) 统一 SSE 事件和流响应格式 · 1 个文件
+- [`c786c48`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c786c48bab95fbb4031fda9491e31241814932d3) 接入分析缓存和不可用时的回退结果 · 3 个文件
+- [`11a43e4`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/11a43e4440aa734f7d065e0d4195794d1d76d168) 开放分析事件流 · 1 个文件
 
 待验收　用模拟服务验证首包、结束和异常三个事件。
 
 ## P26　数据集分析弹窗
 
-2027-01-07　搭档 · 前端　[`data-analysis`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/327652bb7864141ce6e70448693ee8cae9a78ec5) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/86b6e525d6aa8ac30833f9e4a16f6e178a8fe348...327652bb7864141ce6e70448693ee8cae9a78ec5) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9e0ca45a887039519e4f0f00a8cab215db6b828c)
+2027-01-07　搭档 · 前端　[`data-analysis`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/f65ee985b7171098cc940cb01d6ab80528f79a03) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/646554cd75996c87c73a4a92bb4b2d5e64412231...f65ee985b7171098cc940cb01d6ab80528f79a03) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1cb7e410fd5b68fd6a61f0fc385aede5bb8b373d)
 
-- [`3a97c2e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3a97c2e8780a28e5f2687598110998c3c8194846) 显示流式结果和分析状态，先用纯文本 · 1 个文件
-- [`396dfae`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/396dfae486712c9280c45ac72e7f92354064a4d7) 离开页面时统一取消请求并清理对话框状态 · 1 个文件
-- [`327652b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/327652bb7864141ce6e70448693ee8cae9a78ec5) 渲染经过净化的 Markdown 内容 · 1 个文件
+- [`0daf9b8`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0daf9b87d1dd85ba747f99b43528a66f9bb1d0f4) 显示流式结果和分析状态，先用纯文本 · 1 个文件
+- [`696e63f`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/696e63fc68bbc1d672afabaa08306b192f55f5f3) 离开页面时统一取消请求并清理对话框状态 · 1 个文件
+- [`f65ee98`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f65ee985b7171098cc940cb01d6ab80528f79a03) 渲染经过净化的 Markdown 内容 · 1 个文件
 
 待验收　切换数据集后旧请求不再写入，输出安全渲染。
 
 ## P27　模型评价
 
-2027-01-08　你 · 后端　[`evaluation`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/604e88ea00261b07d7b76d461d35832ec63f98b9) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/9e0ca45a887039519e4f0f00a8cab215db6b828c...604e88ea00261b07d7b76d461d35832ec63f98b9) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/90905b20869befdc4d9622f9c32ccc0f5bb395ca)
+2027-01-08　你 · 后端　[`evaluation`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/8c12a3735c4b055fa960aeaee18f4ae578633f7e) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/1cb7e410fd5b68fd6a61f0fc385aede5bb8b373d...8c12a3735c4b055fa960aeaee18f4ae578633f7e) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/906c6ebb2b3f2771ed909f5d4d2511a0b89f69b9)
 
-- [`cc01c6a`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/cc01c6a70ea89b238eb590c0b6cb5b000429ca22) 接入模型评价上下文及规则回退 · 1 个文件
-- [`af2cb39`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/af2cb39edc25c02afd25f20411c5a4649412a41b) 返回已有评价并检查指标是否仍有效 · 2 个文件
-- [`604e88e`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/604e88ea00261b07d7b76d461d35832ec63f98b9) 支持流式生成评价 · 1 个文件
+- [`07f4266`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/07f4266a61fad3f70435447f098ff318d13f860f) 接入模型评价上下文及规则回退 · 1 个文件
+- [`b641c9b`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/b641c9bc755c4c5000b2a8cb1c51389ce49abf1e) 返回已有评价并检查指标是否仍有效 · 2 个文件
+- [`8c12a37`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/8c12a3735c4b055fa960aeaee18f4ae578633f7e) 支持流式生成评价 · 1 个文件
 
 待验收　无模型、无指标和正常评价三条路径均验证。
 
 ## P28　联通模型评价与训练页面
 
-2027-01-08　搭档 · 前端　[`risk-view`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/9d563073b67082121cc5ad958b74b162cc24911b) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/90905b20869befdc4d9622f9c32ccc0f5bb395ca...9d563073b67082121cc5ad958b74b162cc24911b) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c3b3ffc54a09304cf40ae0fd56c0dc1a36b0c3b1)
+2027-01-08　搭档 · 前端　[`risk-view`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/265eef1ac912a2b8c444a06f7d5d2463211e678c) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/906c6ebb2b3f2771ed909f5d4d2511a0b89f69b9...265eef1ac912a2b8c444a06f7d5d2463211e678c) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/f9b0ca9668cfdf16f0beeca8bf58faaca9f81bb6)
 
-- [`7187b69`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7187b69cf84328e57872ec0b4cbe66770cc0437b) 开放模型评价入口和结果查看 · 1 个文件
-- [`c222b9c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/c222b9c9210b6a42c1ed42192e6644374882c350) 启用评价报告导出 · 1 个文件
-- [`9d56307`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9d563073b67082121cc5ad958b74b162cc24911b) 恢复路由切换时的页面标题 · 1 个文件
+- [`ba33505`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ba335057c7e9833810845cba1e7d32ccb57ced67) 开放模型评价入口和结果查看 · 1 个文件
+- [`d1c0c6c`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/d1c0c6cf02008ccb32d3a12d619e5815529176e9) 启用评价报告导出 · 1 个文件
+- [`265eef1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/265eef1ac912a2b8c444a06f7d5d2463211e678c) 恢复路由切换时的页面标题 · 1 个文件
 
 待验收　从模型进入评价，切换模型不会残留上次内容。
 
 ## P29　前端收尾
 
-2027-01-09　搭档 · 前端　[`ui-check`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/2d24648d7bd93a375600eb61ee00400cf279f3a2) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/c3b3ffc54a09304cf40ae0fd56c0dc1a36b0c3b1...2d24648d7bd93a375600eb61ee00400cf279f3a2) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/be935763e1782f913b1a89c192d26ed1c6941ca6)
+2027-01-09　搭档 · 前端　[`ui-check`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/1716ab1fa71430a26a82d0f81e1f442bfebd4644) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/f9b0ca9668cfdf16f0beeca8bf58faaca9f81bb6...1716ab1fa71430a26a82d0f81e1f442bfebd4644) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/7842b5d3e016bdfb457ad8bfb7548f46500a4e27)
 
-- [`2d24648`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/2d24648d7bd93a375600eb61ee00400cf279f3a2) 移除过渡导航样式，保留正式页面布局 · 1 个文件
+- [`1716ab1`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/1716ab1fa71430a26a82d0f81e1f442bfebd4644) 移除过渡导航样式，保留正式页面布局 · 1 个文件
 
 待验收　全新安装后构建通过，上传到评价的页面流程走通。
 
 ## P30　本地启动与版本核对
 
-2027-01-10　你 · 后端　[`run-local`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/a8c2901529da8fe826f6a59bb87e50cae5e9be8f) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/be935763e1782f913b1a89c192d26ed1c6941ca6...a8c2901529da8fe826f6a59bb87e50cae5e9be8f) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9fe339f8117a8f2610f0cef9f234affe9cbc7a00)
+2027-01-10　你 · 后端　[`run-local`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/tree/3369d22854258f0b6edf127c05e7592ab4892652) → `main`　[差异](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/compare/7842b5d3e016bdfb457ad8bfb7548f46500a4e27...3369d22854258f0b6edf127c05e7592ab4892652) · [模拟合并](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9920f463ac0101a3f7c613a50690260c711c4c48)
 
-- [`9b66387`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/9b66387dde88357ab4397c10eaf5fcf78c693bb9) 接入正式应用入口、路由和静态资源回退 · 1 个文件
-- [`0202f64`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/0202f640e839c0faaf64249747e00e7b24f4a1b9) 整合 Windows 启动、停止与端口检查 · 2 个文件
-- [`a8c2901`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/a8c2901529da8fe826f6a59bb87e50cae5e9be8f) 说明迁移来源和运行依赖，排除临时目录 · 1 个文件
+- [`ba9de80`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/ba9de802ebbb6087eb4ae92948b89f0264169808) 接入正式应用入口、路由和静态资源回退 · 1 个文件
+- [`6957269`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/6957269e3c1e35cd44eb0bf11d1700a642b22a41) 整合 Windows 启动、停止与端口检查 · 2 个文件
+- [`3369d22`](https://github.com/lky-penguin/Bayesian-Platform-Rehearsal/commit/3369d22854258f0b6edf127c05e7592ab4892652) 说明迁移来源和运行依赖，排除临时目录 · 1 个文件
 
 待验收　冷启动、训练、导出、评价、停止均实测，80 项哈希逐条核对。
